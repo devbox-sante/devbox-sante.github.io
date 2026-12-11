@@ -15,7 +15,7 @@
       <description>&lt;p&gt;Le Dossier Médical Partagé (DMP) est un carnet de santé numérique qui conserve et sécurise les informations de santé des patients: traitements, résultats d’examens, allergies&amp;hellip;&#xA;Il permet de partager ces informations avec les professionnels de santé mais aussi au patient au travers de &amp;ldquo;Mon Espace Santé&amp;rdquo;&lt;/p&gt;&#xA;&lt;p&gt;Afin de récupérer ou d&amp;rsquo;alimenter ce DMP, les applications et logiciels santé ont besoin de mettre en place un connecteur.&#xA;Vous pouvez décider d&amp;rsquo;implémenter votre propre connecteur en vous appuyant sur les spécifications de Sesam-Vitale et de le maintenir chaque année en fonction des évolutions&#xA;ou de déléguer cette complexité à un éditeur spécialisé.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>Téléservice e-prescription</title>
+      <title>Téléservice ordonnance numérique</title>
       <link>https://www.devbox-sante.fr/connecteurs/e-prescription/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://www.devbox-sante.fr/connecteurs/e-prescription/</guid>
