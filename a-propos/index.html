@@ -474,7 +474,7 @@
       <tr>
           <td><strong>2009</strong></td>
           <td>DEVCOOP</td>
-          <td>Création de la société</td>
+          <td>Création de la société DEVCOOP</td>
       </tr>
       <tr>
           <td><strong>Sept. 2011</strong></td>
@@ -504,7 +504,12 @@
       <tr>
           <td><strong>2020</strong></td>
           <td>Connecteur DMP v2</td>
-          <td>Connecteur certifié « DMP V2 compatible » ; DEVCOOP devient éditeur de la DevBox Santé (sept.)</td>
+          <td>Connecteur certifié « DMP V2 compatible »</td>
+      </tr>
+      <tr>
+          <td><strong>Sept. 2020</strong></td>
+          <td>DevBox Santé</td>
+          <td>Naissance de la DevBox Santé : DEVCOOP devient éditeur de la solution</td>
       </tr>
       <tr>
           <td><strong>2020</strong></td>
@@ -566,6 +571,43 @@
         </div>
     </div>
 </div>
+<style>
+    tr.milestone td { background: #e8f1fb; font-weight: 600; border-top: 2px solid #1779ba; border-bottom: 2px solid #1779ba; }
+    img.milestone-logo { height: 24px; width: auto; vertical-align: middle; margin-right: 8px; }
+</style>
+<script>
+    var milestoneLogos = { 'DEVCOOP': '/img/png/logo-devcoop.png', 'DevBox Santé': '/img/svg/logo-symbole-color.svg' };
+    var componentIcons = [
+        [/DMP/, '/img/svg/icon-medium-dmpc.svg'],
+        [/INSi/, '/img/svg/icon-medium-ins.svg'],
+        [/MSSanté/, '/img/svg/icon-medium-mssante.svg'],
+        [/Carte Vitale/, '/img/svg/icon-small-sesam.svg'],
+        [/Annuaire/, '/img/svg/icon-small-directory.svg'],
+        [/CPS/, '/img/svg/icon-small-cps.svg'],
+        [/ApCV/, '/img/svg/icon-small-apcv.svg'],
+        [/e-Prescription/, '/img/svg/icon-medium-eprescription.svg'],
+        [/PFI/, '/img/svg/icon-medium-pfi.svg'],
+        [/Proxy/, '/img/svg/icon-medium-proxy-esante.svg']
+    ];
+    function addLogo(cell, src, alt) {
+        var img = document.createElement('img');
+        img.src = src; img.alt = alt; img.className = 'milestone-logo';
+        cell.insertBefore(img, cell.firstChild);
+    }
+    document.querySelectorAll('table tbody tr').forEach(function (tr) {
+        var cell = tr.children[1];
+        if (!cell) { return; }
+        var c = cell.textContent.trim();
+        if (milestoneLogos[c]) {
+            tr.classList.add('milestone');
+            if (c === 'DEVCOOP') { cell.textContent = ''; }
+            addLogo(cell, milestoneLogos[c], c === 'DEVCOOP' ? 'DEVCOOP' : '');
+            return;
+        }
+        var icons = componentIcons.filter(function (e) { return e[0].test(c); });
+        for (var i = icons.length - 1; i >= 0; i--) { addLogo(cell, icons[i][1], ''); }
+    });
+</script>
 
         </div>
 
