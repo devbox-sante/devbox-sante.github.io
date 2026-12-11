@@ -87,6 +87,10 @@
         <changefreq>monthly</changefreq>
     </url>
     <url>
+        <loc>https://www.devbox-sante.fr/a-propos/</loc> 
+        <changefreq>monthly</changefreq>
+    </url>
+    <url>
         <loc>https://www.devbox-sante.fr/composants/documents-structures/</loc> 
         <changefreq>monthly</changefreq>
     </url>
