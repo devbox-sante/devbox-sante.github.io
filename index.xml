@@ -23,6 +23,13 @@
       <description></description>
     </item>
     <item>
+      <title>La DevBox Santé permet-elle d&#39;être référencé Ségur (vague 2) ?</title>
+      <link></link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid></guid>
+      <description>&lt;p&gt;Oui, elle vous y aide : la DevBox Santé prend en charge la partie &lt;strong&gt;interopérabilité et téléservices&lt;/strong&gt; des référentiels Ségur (DMP, INSi, MSSanté, Pro Santé Connect, documents CDA/XDM, annuaire santé, ordonnance numérique). Votre cœur de métier et vos écrans restent de votre côté. Voir &lt;a href=&#34;https://www.devbox-sante.fr/segur/&#34;&gt;Ségur vague 2 et DevBox Santé&lt;/a&gt;&#xA;.&lt;/p&gt;</description>
+    </item>
+    <item>
       <title>Quels types de licence proposez-vous ?</title>
       <link></link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
@@ -35,6 +42,13 @@
       <pubDate>Wed, 16 Apr 2025 00:00:00 +0000</pubDate>
       <guid>https://www.devbox-sante.fr/testimonials/air-sebastien-lecomte/</guid>
       <description></description>
+    </item>
+    <item>
+      <title>Vos composants sont-ils homologués CNDA ou référencés ?</title>
+      <link></link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid></guid>
+      <description>&lt;p&gt;Les connecteurs &lt;strong&gt;DMP&lt;/strong&gt; et &lt;strong&gt;INSi&lt;/strong&gt; ainsi que la mobilité &lt;strong&gt;ApCV&lt;/strong&gt; sont homologués par le CNDA. La plateforme &lt;strong&gt;eProxy&lt;/strong&gt; est référencée comme éditeur de logiciel proxy dans l&amp;rsquo;espace de confiance &lt;strong&gt;Pro Santé Connect&lt;/strong&gt;, et la &lt;strong&gt;PFI&lt;/strong&gt; est référencée Ségur vague 2. Voir &lt;a href=&#34;https://www.devbox-sante.fr/segur/homologation-cnda/&#34;&gt;homologation CNDA et référencement Ségur&lt;/a&gt;&#xA;.&lt;/p&gt;</description>
     </item>
     <item>
       <title></title>
@@ -84,6 +98,13 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>https://www.devbox-sante.fr/connecteurs/dmp/</guid>
       <description>&lt;p&gt;Le Dossier Médical Partagé (DMP) est un carnet de santé numérique qui conserve et sécurise les informations de santé des patients: traitements, résultats d’examens, allergies&amp;hellip;&#xA;Il permet de partager ces informations avec les professionnels de santé mais aussi au patient au travers de &amp;ldquo;Mon Espace Santé&amp;rdquo;&lt;/p&gt;&#xA;&lt;p&gt;Afin de récupérer ou d&amp;rsquo;alimenter ce DMP, les applications et logiciels santé ont besoin de mettre en place un connecteur.&#xA;Vous pouvez décider d&amp;rsquo;implémenter votre propre connecteur en vous appuyant sur les spécifications de Sesam-Vitale et de le maintenir chaque année en fonction des évolutions&#xA;ou de déléguer cette complexité à un éditeur spécialisé.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Homologation CNDA et référencement Ségur</title>
+      <link>https://www.devbox-sante.fr/segur/homologation-cnda/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://www.devbox-sante.fr/segur/homologation-cnda/</guid>
+      <description>&lt;p&gt;Pour alimenter ou consulter le &lt;strong&gt;DMP&lt;/strong&gt;, interroger l&amp;rsquo;&lt;strong&gt;INSi&lt;/strong&gt; ou intégrer l&amp;rsquo;&lt;strong&gt;ApCV&lt;/strong&gt;, votre logiciel doit être &lt;strong&gt;homologué&lt;/strong&gt; par le &lt;strong&gt;CNDA&lt;/strong&gt;. Cette homologation est en pratique la porte d&amp;rsquo;entrée vers le &lt;strong&gt;référencement Ségur&lt;/strong&gt;, puisque les référentiels exigent l&amp;rsquo;usage de ces téléservices. La DevBox Santé a elle-même franchi ce parcours : son connecteur &lt;strong&gt;DMP&lt;/strong&gt;, son connecteur &lt;strong&gt;INSi&lt;/strong&gt; et sa mobilité &lt;strong&gt;ApCV&lt;/strong&gt; sont &lt;strong&gt;homologués CNDA&lt;/strong&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;ce-que-lhomologation-cnda-couvre&#34;&gt;Ce que l&amp;rsquo;homologation CNDA couvre&lt;/h2&gt;&#xA;&lt;table&gt;&#xA;  &lt;thead&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;th&gt;Téléservice&lt;/th&gt;&#xA;          &lt;th&gt;Composant DevBox Santé&lt;/th&gt;&#xA;          &lt;th&gt;Statut du composant&lt;/th&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/thead&gt;&#xA;  &lt;tbody&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;strong&gt;DMP&lt;/strong&gt; (alimentation, consultation)&lt;/td&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;https://www.devbox-sante.fr/connecteurs/dmp/&#34;&gt;Connecteur DMP&lt;/a&gt;&#xA;&lt;/td&gt;&#xA;          &lt;td&gt;Homologué CNDA&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;strong&gt;INSi&lt;/strong&gt; (Identité Nationale de Santé)&lt;/td&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;https://www.devbox-sante.fr/connecteurs/insi/&#34;&gt;Connecteur INSi&lt;/a&gt;&#xA;&lt;/td&gt;&#xA;          &lt;td&gt;Homologué CNDA&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;strong&gt;ApCV&lt;/strong&gt; (application carte Vitale)&lt;/td&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;https://www.devbox-sante.fr/composants/apcv/&#34;&gt;Mobilité ApCV&lt;/a&gt;&#xA;&lt;/td&gt;&#xA;          &lt;td&gt;Homologué CNDA&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;      &lt;tr&gt;&#xA;          &lt;td&gt;&lt;strong&gt;Ordonnance numérique&lt;/strong&gt;&lt;/td&gt;&#xA;          &lt;td&gt;&lt;a href=&#34;https://www.devbox-sante.fr/connecteurs/e-prescription/&#34;&gt;Connecteur ePresc&lt;/a&gt;&#xA;&lt;/td&gt;&#xA;          &lt;td&gt;En cours&lt;/td&gt;&#xA;      &lt;/tr&gt;&#xA;  &lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;h2 id=&#34;le-parcours-dhomologation-dmp-en-trois-phases&#34;&gt;Le parcours d&amp;rsquo;homologation DMP en trois phases&lt;/h2&gt;&#xA;&lt;ol&gt;&#xA;&lt;li&gt;&lt;strong&gt;Phase 1, prérequis&lt;/strong&gt; : vous exécutez les tests du cahier de test sur votre intégration et vous nous fournissez les preuves. Cette phase est &lt;strong&gt;validée par DEVCOOP&lt;/strong&gt;, qui délivre l&amp;rsquo;attestation de réalisation des prérequis.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Phase 2, pré-examen&lt;/strong&gt; par le CNDA.&lt;/li&gt;&#xA;&lt;li&gt;&lt;strong&gt;Phase 3, examen de conformité&lt;/strong&gt; par le CNDA.&lt;/li&gt;&#xA;&lt;/ol&gt;&#xA;&lt;p&gt;Côté administratif, vous inscrivez votre société sur la plateforme SI-CNDA, vous récupérez les conditions contractuelles, vous nous demandez l&amp;rsquo;&lt;strong&gt;attestation de licence&lt;/strong&gt; de la DevBox Santé, puis vous sélectionnez vos modes d&amp;rsquo;authentification et profils.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Lecture carte CPS / CPx</title>
@@ -147,6 +168,13 @@
       <pubDate>Fri, 07 Aug 2020 00:00:00 +0000</pubDate>
       <guid></guid>
       <description></description>
+    </item>
+    <item>
+      <title>Pro Santé Connect et espace de confiance</title>
+      <link>https://www.devbox-sante.fr/segur/pro-sante-connect/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://www.devbox-sante.fr/segur/pro-sante-connect/</guid>
+      <description>&lt;p&gt;Les référentiels Ségur de la vague 2 comportent un chapitre entier sur &lt;strong&gt;Pro Santé Connect&lt;/strong&gt; et l&amp;rsquo;&lt;strong&gt;espace de confiance&lt;/strong&gt; (exigences PSC1, PSC2, PSC3, CISIS6, SSI1, SSI2…). L&amp;rsquo;enjeu : permettre à vos utilisateurs de s&amp;rsquo;authentifier avec leur &lt;strong&gt;e-CPS&lt;/strong&gt; et d&amp;rsquo;accéder aux téléservices socles de manière sécurisée.&lt;/p&gt;&#xA;&lt;h2 id=&#34;pro-santé-connect-e-cps-et-espace-de-confiance--de-quoi-parle-t-on-&#34;&gt;Pro Santé Connect, e-CPS et espace de confiance : de quoi parle-t-on ?&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;strong&gt;Pro Santé Connect (PSC)&lt;/strong&gt; est le service d&amp;rsquo;authentification des professionnels de santé de l&amp;rsquo;ANS, fondé sur &lt;strong&gt;OpenID Connect&lt;/strong&gt;. Il s&amp;rsquo;appuie sur l&amp;rsquo;&lt;strong&gt;e-CPS&lt;/strong&gt;, l&amp;rsquo;application mobile qui remplace la carte CPS.&lt;/li&gt;&#xA;&lt;li&gt;L&amp;rsquo;&lt;strong&gt;espace de confiance PSC&lt;/strong&gt; est la cible de l&amp;rsquo;ANS : les &lt;strong&gt;API « ProSantéConnectées »&lt;/strong&gt; (INSi, DMP, ordonnance numérique…) y sont accessibles à travers un &lt;strong&gt;proxy e-santé&lt;/strong&gt;, avec un jeton PSC.&lt;/li&gt;&#xA;&lt;li&gt;Chaque acteur de cet espace doit être &lt;strong&gt;référencé&lt;/strong&gt; selon son rôle. La DevBox-Santé se positionne comme &lt;strong&gt;ELP&lt;/strong&gt;, &lt;em&gt;Éditeur de Logiciel Proxy e-Santé&lt;/em&gt;.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;leproxy-de-la-devbox-santé&#34;&gt;L&amp;rsquo;eProxy de la DevBox Santé&lt;/h2&gt;&#xA;&lt;p&gt;La &lt;a href=&#34;https://www.devbox-sante.fr/plateformes/proxy-esante/&#34;&gt;DevBox-Santé eProxy&lt;/a&gt;&#xA; est une plateforme livrée sous forme d&amp;rsquo;images &lt;strong&gt;Docker&lt;/strong&gt;. Elle vous permet :&lt;/p&gt;</description>
     </item>
     <item>
       <title>Annuaire Santé</title>

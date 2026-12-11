@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr-fr">
+
+   
+
+<head>
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-39129192-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'UA-39129192-3');
+    </script>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Pro Santé Connect (PSC) et e-CPS : intégrer l&#39;espace de confiance avec l&#39;eProxy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Exigences PSC du Ségur : l&#39;eProxy de la DevBox Santé, référencé ELP dans l&#39;espace de confiance Pro Santé Connect, vous donne accès à l&#39;INSi, au DMP et à l&#39;ordonnance numérique avec l&#39;e-CPS.">
+    <meta name="keywords" content="Pro Santé Connect, PSC, e-CPS, espace de confiance PSC, ELP, éditeur de logiciel proxy, proxy e-santé, ProSantéConnect, API PSC, OpenID Connect santé, Ségur numérique en santé, Ségur vague 2, référencement Ségur, homologation CNDA, DMP compatible, INSi, MSSanté, Pro Santé Connect, PSC, e-CPS, carte CPS, carte Vitale, ApCV, ordonnance numérique, e-prescription, interopérabilité santé, CI-SIS, CDA, XDM, PFI, éditeur de logiciel de santé, LPS, LGC, DPI, DUI">
+    <meta name="author" content="DEVCOOP Consulting">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://www.devbox-sante.fr/segur/pro-sante-connect/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DevBox santé">
+    <meta property="og:title" content="Pro Santé Connect (PSC) et e-CPS : intégrer l&#39;espace de confiance avec l&#39;eProxy">
+    <meta property="og:description" content="Exigences PSC du Ségur : l&#39;eProxy de la DevBox Santé, référencé ELP dans l&#39;espace de confiance Pro Santé Connect, vous donne accès à l&#39;INSi, au DMP et à l&#39;ordonnance numérique avec l&#39;e-CPS.">
+    <meta property="og:url" content="https://www.devbox-sante.fr/segur/pro-sante-connect/">
+    <meta property="og:image" content="https://www.devbox-sante.fr/img/png/logo-for-whiteBg.png">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Pro Santé Connect (PSC) et e-CPS : intégrer l&#39;espace de confiance avec l&#39;eProxy">
+    <meta name="twitter:description" content="Exigences PSC du Ségur : l&#39;eProxy de la DevBox Santé, référencé ELP dans l&#39;espace de confiance Pro Santé Connect, vous donne accès à l&#39;INSi, au DMP et à l&#39;ordonnance numérique avec l&#39;e-CPS.">
+    <meta name="twitter:image" content="https://www.devbox-sante.fr/img/png/logo-for-whiteBg.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.devbox-sante.fr/","name":"Accueil","position":1},{"@type":"ListItem","item":"https://www.devbox-sante.fr/segur/","name":"Ségur du numérique en santé","position":2},{"@type":"ListItem","item":"https://www.devbox-sante.fr/segur/pro-sante-connect/","name":"Pro Santé Connect et espace de confiance","position":3}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"C'est le dispositif de l'ANS qui permet à un logiciel d'accéder aux téléservices de santé (INSi, DMP, ordonnance numérique…) avec l'identité d'un professionnel authentifié par **Pro Santé Connect** (e-CPS), via un **proxy e-santé** référencé, sans manipuler directement la carte CPS."},"name":"Qu'est-ce que l'espace de confiance Pro Santé Connect ?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Un **Éditeur de Logiciel Proxy e-Santé**. C'est le premier maillon de la chaîne de dépendances des acteurs de l'espace de confiance. La DevBox-Santé eProxy est référencée en tant qu'ELP."},"name":"Qu'est-ce qu'un ELP ?"},{"@type":"Question","acceptedAnswer":{"@type":"Answer","text":"Votre logiciel est un **éditeur de logiciel utilisateur (ELU)** : vous devez fournir vos prérequis de maturité technique dans le guichet éditeur de l'ANS (Convergence) et utiliser la licence du proxy. Nous vous accompagnons sur ces démarches."},"name":"Dois-je passer moi-même le référencement PSC si j'utilise l'eProxy ?"}]}</script>
+
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+    <link rel="apple-touch-icon" sizes="57x57" href="/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/favicon/manifest.json">
+
+    
+    <link rel="stylesheet" href="https://www.devbox-sante.fr/scss/main.min.16464f351cae00ea6dddb90d57058df33fce9d2b2f689f950fd378f24d3f4297.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" integrity="sha512-bnIvzh6FU75ZKxp0GXLH9bewza/OIw6dLVh9ICg0gogclmYGguQJWl8U30WpbsGTqbIiAwxTsbe76DErLq5EDQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+
+    <script type="text/javascript" src="/js/lib/data-parallax.min.js"></script>
+    <script type="text/javascript" src="/js/lib/resize-sensor.js"></script>
+    <script type="text/javascript" src="/js/lib/slick.js"></script>
+    <script type="text/javascript" src="/js/lib/sticky-sidebar.js"></script>
+    <script type="text/javascript" src="/js/lib/tab.js"></script>
+    <script type="text/javascript" src="/js/app.js"></script>
+</head>
+
+
+    <body>
+        
+<header class="headerContainer cd-morph-dropdown _ " id="header">
+    <div class="headerContent cell shrink grid-x align-middle">
+        
+        <div class="cell shrink">
+            <a href="/" class="logo">
+                <img src="/img/svg/logo-for-colorBg.svg" alt="DevBox Santé">
+            </a>
+        </div>
+
+        
+        <nav class="cell auto grid-x align-right align-middle headerMenu main-nav">
+            <a href="/" title="Accueil" class="headerMenu-item links">Accueil</a>
+            <a title="Outils" class="headerMenu-item has-dropdown links" data-content="tools">Outils<i
+                    class="fa fa-chevron-circle-down"></i></a>
+            
+            <a href="/segur/" title="Ségur vague 2" class="headerMenu-item">Ségur</a>
+            <a href="/faq" title="FAQ" class="headerMenu-item">FAQ</a>
+            <a href="https://doc.devbox-sante.fr" class="button primary hollow headerMenu-contact has-icon-left" target="_blank"><i
+                    class="fa fa-book"></i>Documentation</a>
+            <a href="/contact" class="button primary hollow headerMenu-contact has-icon-left"><i
+                class="fa fa-comment-dots"></i>Contact</a>
+                <a href="https://bitbucket.org/devbox-sante" title="https://bitbucket.org/devbox-sante" class="headerMenu-item networks" target="_blank"><i class="fab fa-bitbucket fa-4x"></i></a>
+                <a href="" title="" class="headerMenu-item networks" target="_blank"><i class="fab fa-github"></i></a>
+
+        </nav>
+        
+
+        
+        <div class="morph-dropdown-wrapper">
+            <div class="dropdown-list">
+                <ul>
+                    <li id="tools" class="dropdown">
+                        <div class="grid-y content dropdownTools">
+                            <div class="cell shrink dropdownTools-section">
+                                <span class="dropdownTools-section-title title-small">Plateformes</span>
+                                
+                                
+                                
+                                <div class="grid-x small-up-2 dropdownTools-list ">
+                                    
+                                    <a href="/plateformes/pfi/"
+                                       title="Plateforme PFI"
+                                       class="cell dropdownTools-list-item txt-pfi ">
+                                        <span class="dropdownTools-list-item-icon _large ">
+                                            <img src="/img/svg/icon-medium-pfi.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Plateforme PFI</span>
+                                    </a>
+                                    
+                                    <a href="/plateformes/proxy-esante/"
+                                       title="Proxy eSanté"
+                                       class="cell dropdownTools-list-item txt-proxy-esante ">
+                                        <span class="dropdownTools-list-item-icon _large ">
+                                            <img src="/img/svg/icon-medium-proxy-esante.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Proxy eSanté</span>
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="cell shrink dropdownTools-section">
+                                <span class="dropdownTools-section-title title-small">Connecteurs</span>
+                                
+                                <div class="grid-x small-up-4 dropdownTools-list _block _appearList">
+                                    
+                                    <a href="/connecteurs/dmp/"
+                                       title="DMP"
+                                       class="cell dropdownTools-list-item txt-dmpc">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-dmpc.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">DMP</span>
+                                    </a>
+                                    
+                                    <a href="/connecteurs/e-prescription/"
+                                       title="Téléservice e-prescription"
+                                       class="cell dropdownTools-list-item txt-eprescription">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-eprescription.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Téléservice e-prescription</span>
+                                    </a>
+                                    
+                                    <a href="/connecteurs/ms-sante/"
+                                       title="MS Santé"
+                                       class="cell dropdownTools-list-item txt-mssante">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-mssante.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">MS Santé</span>
+                                    </a>
+                                    
+                                    <a href="/connecteurs/insi/"
+                                       title="Téléservice INSi"
+                                       class="cell dropdownTools-list-item txt-ins">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-ins.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Téléservice INSi</span>
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="cell shrink dropdownTools-section">
+                                <span class="dropdownTools-section-title title-small">Composants</span>
+                                
+                                
+                                
+                                <div class="grid-x small-up-2 dropdownTools-list ">
+                                    
+                                    <a href="/composants/cps/"
+                                       title="Lecture carte CPS / CPx"
+                                       class="cell dropdownTools-list-item txt-cps ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-cps.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Lecture carte CPS / CPx</span>
+                                    </a>
+                                    
+                                    <a href="/composants/apcv/"
+                                       title="Mobilité ApCV"
+                                       class="cell dropdownTools-list-item txt-apcv ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-apcv.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Mobilité ApCV</span>
+                                    </a>
+                                    
+                                    <a href="/composants/ecps/"
+                                       title="Mobilité e-CPS / Pro Santé Connect"
+                                       class="cell dropdownTools-list-item txt-ecps ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-ecps.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Mobilité e-CPS / Pro Santé Connect</span>
+                                    </a>
+                                    
+                                    <a href="/composants/annuaire-sante/"
+                                       title="Annuaire Santé"
+                                       class="cell dropdownTools-list-item txt-directory ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-directory.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Annuaire Santé</span>
+                                    </a>
+                                    
+                                    <a href="/composants/sesam-vitale/"
+                                       title="Lecture carte vitale"
+                                       class="cell dropdownTools-list-item txt-sesam ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-sesam.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Lecture carte vitale</span>
+                                    </a>
+                                    
+                                    <a href="/composants/documents-structures/"
+                                       title="Structuration des donnnées de santé"
+                                       class="cell dropdownTools-list-item txt-doc ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-doc.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Structuration des donnnées de santé</span>
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </li>
+                </ul>
+            </div> 
+        </div>
+        
+    </div>
+
+    
+    <div class="cell auto grid-x align-right headerMenuMobile">
+        <div class="headerMenuMobile-btn">
+            <div class="hamburger hamburger--3dx" id="burger-menu">
+                <div class="hamburger-box" id="burger-menu-open-button">
+                    <div class="hamburger-inner"></div>
+                </div>
+            </div>
+        </div>
+
+        <nav id="burger-menu-content" class="headerMenuMobile-nav">
+            <a href="/" title="" class="headerMenuMobile-nav-item">Accueil <i class="fa fa-chevron-right"></i></a>
+            <span title="Outils" class="toolsMobile-title title-small">Outils</span>
+            <div>
+                <ul class="toolsMobile">
+                    <li class="dropdown">
+                        <div class="grid-x content dropdownTools">
+                             <div class="cell small-24 dropdownTools-section">
+                                <span class="dropdownTools-section-title title-tiny">Plateformes</span>
+                                
+                                
+                                
+                                <div class="grid-x dropdownTools-list ">
+                                    
+                                    <a href="/plateformes/pfi/"
+                                       title="Plateforme PFI"
+                                       class="cell small-24 dropdownTools-list-item txt-pfi ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-medium-pfi.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Plateforme PFI</span>
+                                    </a>
+                                    
+                                    <a href="/plateformes/proxy-esante/"
+                                       title="Proxy eSanté"
+                                       class="cell small-24 dropdownTools-list-item txt-proxy-esante ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-medium-proxy-esante.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Proxy eSanté</span>
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="cell small-24 dropdownTools-section">
+                                <span class="dropdownTools-section-title title-tiny">Connecteurs</span>
+                                
+                                
+                                <div class="grid-x dropdownTools-list _appearList">
+                                    
+                                    <a href="/connecteurs/dmp/"
+                                       title="DMP"
+                                       class="cell small-24 dropdownTools-list-item txt-dmpc">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-dmpc.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">DMP</span>
+                                    </a>
+                                    
+                                    <a href="/connecteurs/e-prescription/"
+                                       title="Téléservice e-prescription"
+                                       class="cell small-24 dropdownTools-list-item txt-eprescription">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-eprescription.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Téléservice e-prescription</span>
+                                    </a>
+                                    
+                                    <a href="/connecteurs/ms-sante/"
+                                       title="MS Santé"
+                                       class="cell small-24 dropdownTools-list-item txt-mssante">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-mssante.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">MS Santé</span>
+                                    </a>
+                                    
+                                    <a href="/connecteurs/insi/"
+                                       title="Téléservice INSi"
+                                       class="cell small-24 dropdownTools-list-item txt-ins">
+                                        <span class="dropdownTools-list-item-icon">
+                                            <img src="/img/svg/icon-medium-ins.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Téléservice INSi</span>
+                                    </a>
+                                    
+                                </div>
+                            </div>
+                            <div class="cell small-24 dropdownTools-section">
+                                <span class="dropdownTools-section-title title-tiny">Composants</span>
+                                
+                                
+                                
+                                <div class="grid-x dropdownTools-list ">
+                                    
+                                    <a href="/composants/cps/"
+                                       title="Lecture carte CPS / CPx"
+                                       class="cell small-24 dropdownTools-list-item txt-cps ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-cps.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Lecture carte CPS / CPx</span>
+                                    </a>
+                                    
+                                    <a href="/composants/apcv/"
+                                       title="Mobilité ApCV"
+                                       class="cell small-24 dropdownTools-list-item txt-apcv ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-apcv.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Mobilité ApCV</span>
+                                    </a>
+                                    
+                                    <a href="/composants/ecps/"
+                                       title="Mobilité e-CPS / Pro Santé Connect"
+                                       class="cell small-24 dropdownTools-list-item txt-ecps ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-ecps.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Mobilité e-CPS / Pro Santé Connect</span>
+                                    </a>
+                                    
+                                    <a href="/composants/annuaire-sante/"
+                                       title="Annuaire Santé"
+                                       class="cell small-24 dropdownTools-list-item txt-directory ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-directory.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Annuaire Santé</span>
+                                    </a>
+                                    
+                                    <a href="/composants/sesam-vitale/"
+                                       title="Lecture carte vitale"
+                                       class="cell small-24 dropdownTools-list-item txt-sesam ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-sesam.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Lecture carte vitale</span>
+                                    </a>
+                                    
+                                    <a href="/composants/documents-structures/"
+                                       title="Structuration des donnnées de santé"
+                                       class="cell small-24 dropdownTools-list-item txt-doc ">
+                                        <span class="dropdownTools-list-item-icon ">
+                                            <img src="/img/svg/icon-small-doc.svg"/>
+                                        </span>
+                                        <span class="dropdownTools-list-item-label">Structuration des donnnées de santé</span>
+                                    </a>
+                                    
+                                </div>
+                            </div>
+
+                           
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <a href="/segur/" title="" class="headerMenuMobile-nav-item">Ségur <i class="fa fa-chevron-right"></i></a>
+            <a href="/faq" title="" class="headerMenuMobile-nav-item">FAQ <i class="fa fa-chevron-right"></i></a>
+            <a href="https://doc.devbox-sante.fr" class="headerMenuMobile-nav-contact" target="_blank"><i
+                    class="fa fa-book"></i>Documentation</a>
+            <a href="/contact" class="headerMenuMobile-nav-contact"><i
+                    class="fa fa-comment-dots"></i>Contact</a>
+        </nav>
+    </div>
+    
+</header>
+
+
+
+        <div class="main-container">
+            
+<article>
+    <div id="sectionIntroFaq" class="_bg-primary">
+        <div class="grid-x align-middle section-inner-wrapper">
+            <div class="cell small-24 large-16">
+                <span class="segurEyebrow">Ségur · Pro Santé Connect</span>
+                <h1 class="txt-white title-big">Pro Santé Connect (PSC) et espace de confiance : intégrez-les avec l&#39;eProxy</h1>
+                <p class="txt-white segurLead">Exigences PSC du Ségur : l&#39;eProxy de la DevBox Santé, référencé ELP dans l&#39;espace de confiance Pro Santé Connect, vous donne accès à l&#39;INSi, au DMP et à l&#39;ordonnance numérique avec l&#39;e-CPS.</p>
+                <a href="/contact" class="button white has-icon-left"><i class="fa fa-comment-dots"></i>Parler de votre référencement Ségur</a>
+            </div>
+            <div class="cell small-24 large-8"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-inner-wrapper segurContent">
+            <p>Les référentiels Ségur de la vague 2 comportent un chapitre entier sur <strong>Pro Santé Connect</strong> et l&rsquo;<strong>espace de confiance</strong> (exigences PSC1, PSC2, PSC3, CISIS6, SSI1, SSI2…). L&rsquo;enjeu : permettre à vos utilisateurs de s&rsquo;authentifier avec leur <strong>e-CPS</strong> et d&rsquo;accéder aux téléservices socles de manière sécurisée.</p>
+<h2 id="pro-santé-connect-e-cps-et-espace-de-confiance--de-quoi-parle-t-on-">Pro Santé Connect, e-CPS et espace de confiance : de quoi parle-t-on ?</h2>
+<ul>
+<li><strong>Pro Santé Connect (PSC)</strong> est le service d&rsquo;authentification des professionnels de santé de l&rsquo;ANS, fondé sur <strong>OpenID Connect</strong>. Il s&rsquo;appuie sur l&rsquo;<strong>e-CPS</strong>, l&rsquo;application mobile qui remplace la carte CPS.</li>
+<li>L&rsquo;<strong>espace de confiance PSC</strong> est la cible de l&rsquo;ANS : les <strong>API « ProSantéConnectées »</strong> (INSi, DMP, ordonnance numérique…) y sont accessibles à travers un <strong>proxy e-santé</strong>, avec un jeton PSC.</li>
+<li>Chaque acteur de cet espace doit être <strong>référencé</strong> selon son rôle. La DevBox-Santé se positionne comme <strong>ELP</strong>, <em>Éditeur de Logiciel Proxy e-Santé</em>.</li>
+</ul>
+<h2 id="leproxy-de-la-devbox-santé">L&rsquo;eProxy de la DevBox Santé</h2>
+<p>La <a href="/plateformes/proxy-esante/">DevBox-Santé eProxy</a>
+ est une plateforme livrée sous forme d&rsquo;images <strong>Docker</strong>. Elle vous permet :</p>
+<ul>
+<li>d&rsquo;<strong>intégrer l&rsquo;espace de confiance PSC</strong> sans développer vous-même le proxy ;</li>
+<li>d&rsquo;accéder aux téléservices socles via les connecteurs de la DevBox Santé : <a href="/connecteurs/insi/">INSi</a>
+, <a href="/connecteurs/dmp/">DMP</a>
+, <a href="/connecteurs/e-prescription/">ordonnance numérique</a>
+ ;</li>
+<li>de simplifier l&rsquo;authentification du professionnel de santé et d&rsquo;<strong>augmenter le niveau de sécurité</strong> de votre application ;</li>
+<li>d&rsquo;obtenir plus rapidement vos <strong>agréments CNDA</strong> et votre référencement Ségur.</li>
+</ul>
+<p>L&rsquo;eProxy est <strong>référencée</strong> : le parcours de référencement ELP s&rsquo;est ouvert en juillet 2025 et la DevBox-Santé eProxy l&rsquo;a franchi (dossier Convergence, prérequis de maturité technique, architecture, analyse de risques, plan d&rsquo;assurance sécurité, test d&rsquo;intrusion).</p>
+<h2 id="votre-parcours-déditeur-utilisateur-elu">Votre parcours d&rsquo;éditeur utilisateur (ELU)</h2>
+<p>Si votre logiciel utilise notre eProxy, vous êtes un <strong>Éditeur de Logiciel Utilisateur</strong>. Les grandes étapes :</p>
+<ol>
+<li>Faire une demande de <strong>raccordement PSC</strong> (accès bac à sable).</li>
+<li>Ouvrir un dossier dans <strong>Convergence</strong>, le guichet éditeur de l&rsquo;espace de confiance PSC de l&rsquo;ANS.</li>
+<li>Réaliser les <strong>prérequis de maturité technique</strong> et fournir vos preuves.</li>
+<li>Utiliser l&rsquo;autorisation d&rsquo;accès obtenue pour vos démarches <strong>CNDA</strong> (<a href="/segur/homologation-cnda/">homologation DMP et INSi</a>
+).</li>
+</ol>
+<p>Nous documentons chaque étape et vous aidons à produire les preuves : <a href="https://doc.devbox-sante.fr/7.x/agrements/ans/edc_psc/" target="_blank" rel="noopener" target="_blank" rel="noopener">documentation de l&rsquo;espace de confiance PSC</a>
+ et <a href="https://doc.devbox-sante.fr/7.x/eproxy/parcours/" target="_blank" rel="noopener" target="_blank" rel="noopener">parcours de référencement de l&rsquo;eProxy</a>
+.</p>
+<h2 id="psc-et-ségur--ce-que-couvre-leproxy">PSC et Ségur : ce que couvre l&rsquo;eProxy</h2>
+<p>Dans nos analyses des référentiels <a href="https://doc.devbox-sante.fr/blog/articles/20261209_segur_sages_femmes_paramedicaux/" target="_blank" rel="noopener" target="_blank" rel="noopener">Sages-femmes et Paramédicaux</a>
+ et <a href="https://doc.devbox-sante.fr/blog/articles/20261207_segur_medico_social_dui/" target="_blank" rel="noopener" target="_blank" rel="noopener">Médico-social</a>
+, le chapitre <strong>Pro Santé Connect et espace de confiance</strong> est rattaché à l&rsquo;eProxy. Les écrans de connexion et la gestion des sessions de votre logiciel restent de votre côté ; la partie proxy, jetons et accès aux API est prise en charge.</p>
+<p>À lire aussi : <a href="/segur/">la page Ségur vague 2</a>
+ pour la vue d&rsquo;ensemble des exigences et des composants.</p>
+
+
+            
+            <h2 id="faq">Questions fréquentes</h2>
+            
+            <details class="segurFaq">
+                <summary>Qu&#39;est-ce que l&#39;espace de confiance Pro Santé Connect ?</summary>
+                <p>C&rsquo;est le dispositif de l&rsquo;ANS qui permet à un logiciel d&rsquo;accéder aux téléservices de santé (INSi, DMP, ordonnance numérique…) avec l&rsquo;identité d&rsquo;un professionnel authentifié par <strong>Pro Santé Connect</strong> (e-CPS), via un <strong>proxy e-santé</strong> référencé, sans manipuler directement la carte CPS.</p>
+            </details>
+            
+            <details class="segurFaq">
+                <summary>Qu&#39;est-ce qu&#39;un ELP ?</summary>
+                <p>Un <strong>Éditeur de Logiciel Proxy e-Santé</strong>. C&rsquo;est le premier maillon de la chaîne de dépendances des acteurs de l&rsquo;espace de confiance. La DevBox-Santé eProxy est référencée en tant qu&rsquo;ELP.</p>
+            </details>
+            
+            <details class="segurFaq">
+                <summary>Dois-je passer moi-même le référencement PSC si j&#39;utilise l&#39;eProxy ?</summary>
+                <p>Votre logiciel est un <strong>éditeur de logiciel utilisateur (ELU)</strong> : vous devez fournir vos prérequis de maturité technique dans le guichet éditeur de l&rsquo;ANS (Convergence) et utiliser la licence du proxy. Nous vous accompagnons sur ces démarches.</p>
+            </details>
+            
+            
+
+            
+            
+            <h2 id="aller-plus-loin">Aller plus loin</h2>
+            <div class="grid-x grid-margin-x grid-margin-y small-up-1 medium-up-3">
+                
+                <div class="cell card _hover">
+                    <a href="/segur/homologation-cnda/" class="card-section segurCard">
+                        <span class="title-small txt-primary">Homologation CNDA et référencement</span>
+                        <span class="segurCard-txt">Les étapes pour homologuer DMP, INSi et ApCV auprès du CNDA et préparer votre dossier Ségur.</span>
+                        <small>Lire la suite <i class="fa fa-chevron-right"></i></small>
+                    </a>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="section _primarySection">
+        <div class="section-inner-wrapper text-center">
+            <span class="title-medium txt-white">Un référencement Ségur ou une homologation CNDA à préparer ?</span>
+            <p class="txt-white">Nous vous aidons à choisir les bons composants, à intégrer et à monter votre dossier de preuves.</p>
+            <a href="/contact" class="button white hollow has-icon-left"><i class="fa fa-comment-dots"></i>Nous contacter</a>
+        </div>
+    </div>
+</article>
+
+
+        </div>
+
+        <footer>
+    <div class="grid-x grid-padding-y section-inner-wrapper">
+        <div class="cell small-24o large-auto">
+            <div class="grid-y full-height">
+                <div class="cell shrink">
+                    <img src="/img/svg/logo-for-whiteBg.svg" alt="DevBox Santé" width="168px">
+                </div>
+
+                <div class="cell small-shrink large-auto"></div>
+
+                <div class="cell small-shrink large-auto grid-y align-left">
+                    <div class="cell shrink">
+                        <small  style="padding-right: 8px">Powered by</small><a href="http://www.devcoop.fr" target="_blank"><img style="height:24px" src="/img/png/logo-devcoop.png" alt="Devcoop Logo"></a>
+                    </div>
+                    <div class="cell shrink">
+                        <small><strong>©2020 DevBox Santé</strong></small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="cell small-24 large-shrink">
+            <span class="title-small txt-primary">Plans du site</span>
+            <hr>
+            <ul class="siteMap-list">
+                
+                <li class="siteMap-list-item"><a href="/connecteurs/dmp/">DMP</a></li>
+                
+                <li class="siteMap-list-item"><a href="/connecteurs/e-prescription/">Téléservice e-prescription</a></li>
+                
+                <li class="siteMap-list-item"><a href="/connecteurs/ms-sante/">MS Santé</a></li>
+                
+                <li class="siteMap-list-item"><a href="/connecteurs/insi/">Téléservice INSi</a></li>
+                
+            </ul>
+            <ul class="siteMap-list">
+                
+                <li class="siteMap-list-item"><a href="/composants/cps/">Lecture carte CPS / CPx</a></li>
+                
+                <li class="siteMap-list-item"><a href="/composants/apcv/">Mobilité ApCV</a></li>
+                
+                <li class="siteMap-list-item"><a href="/composants/ecps/">Mobilité e-CPS / Pro Santé Connect</a></li>
+                
+                <li class="siteMap-list-item"><a href="/composants/annuaire-sante/">Annuaire Santé</a></li>
+                
+                <li class="siteMap-list-item"><a href="/composants/sesam-vitale/">Lecture carte vitale</a></li>
+                
+                <li class="siteMap-list-item"><a href="/composants/documents-structures/">Structuration des donnnées de santé</a></li>
+                
+            </ul>
+            <ul class="siteMap-list">
+                <li class="siteMap-list-item"><a href="/segur/">Ségur vague 2</a></li>
+                <li class="siteMap-list-item"><a href="/segur/homologation-cnda/">Homologation CNDA</a></li>
+                <li class="siteMap-list-item"><a href="/segur/pro-sante-connect/">Pro Santé Connect</a></li>
+                <li class="siteMap-list-item"><a href="/expertises">Expertises</a></li>
+                <li class="siteMap-list-item"><a href="/faq">FAQ</a></li>
+                <li class="siteMap-list-item"><a href="/contact">Contact</a></li>
+                <li class="siteMap-list-item"><a href="/mentions">Mentions Légales</a></li>
+            </ul>
+        </div>
+        <div class="cell small-24 large-auto"></div>
+        <div class="cell small-24 large-shrink">
+            <span class="title-small txt-primary">Retrouvez-nous sur</span>
+            <hr>
+            <ul class="networksList">
+                <li class="networksList-item"><a href="https://www.devcoop.fr" target="_blank"><i class="fa fa-globe"></i></a></li>
+                <li class="networksList-item"><a href="https://bitbucket.org/devbox-sante" target="_blank"><i class="fab fa-bitbucket"></i></a></li>
+                <li class="networksList-item"><a href="" target="_blank"><i class="fab fa-github"></i></a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
+        
+
+<script></script>
+
+    </body>
+
+</html>

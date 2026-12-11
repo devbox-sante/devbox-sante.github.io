@@ -2,7 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
+        <loc>https://www.devbox-sante.fr/segur/</loc> 
+        <changefreq>monthly</changefreq>
+    </url>
+    <url>
         <loc>https://www.devbox-sante.fr/connecteurs/dmp/</loc> 
+        <changefreq>monthly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.devbox-sante.fr/segur/homologation-cnda/</loc> 
         <changefreq>monthly</changefreq>
     </url>
     <url>
@@ -27,6 +35,10 @@
     </url>
     <url>
         <loc>https://www.devbox-sante.fr/connecteurs/e-prescription/</loc> 
+        <changefreq>monthly</changefreq>
+    </url>
+    <url>
+        <loc>https://www.devbox-sante.fr/segur/pro-sante-connect/</loc> 
         <changefreq>monthly</changefreq>
     </url>
     <url>

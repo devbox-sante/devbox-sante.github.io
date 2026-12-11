@@ -16,17 +16,27 @@
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Lecture carte vitale - DevBox santé</title>
+    <title>Lecture carte Vitale : API REST et Java Sesam-Vitale</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON" />
-    <meta name="author" content="DEVCOOP Consulting" />
-    <meta content="website" property="og:type">
+    <meta name="description" content="La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON, lecteurs mono-fente et bi-fentes">
+    <meta name="keywords" content="Ségur numérique en santé, Ségur vague 2, référencement Ségur, homologation CNDA, DMP compatible, INSi, MSSanté, Pro Santé Connect, PSC, e-CPS, carte CPS, carte Vitale, ApCV, ordonnance numérique, e-prescription, interopérabilité santé, CI-SIS, CDA, XDM, PFI, éditeur de logiciel de santé, LPS, LGC, DPI, DUI">
+    <meta name="author" content="DEVCOOP Consulting">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://www.devbox-sante.fr/composants/sesam-vitale/">
 
-    <meta content="La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON" property="og:description">
-    <meta content="https://www.devbox-sante.fr/img/svg/logo-for-whiteBg.svg" property="og:image">
-    <meta content="Lecture carte vitale - DevBox santé" property="og:site_name">
-    <meta content="fr-fr" property="og:locale">
-    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DevBox santé">
+    <meta property="og:title" content="Lecture carte Vitale : API REST et Java Sesam-Vitale">
+    <meta property="og:description" content="La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON, lecteurs mono-fente et bi-fentes">
+    <meta property="og:url" content="https://www.devbox-sante.fr/composants/sesam-vitale/">
+    <meta property="og:image" content="https://www.devbox-sante.fr/img/png/logo-for-whiteBg.png">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Lecture carte Vitale : API REST et Java Sesam-Vitale">
+    <meta name="twitter:description" content="La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON, lecteurs mono-fente et bi-fentes">
+    <meta name="twitter:image" content="https://www.devbox-sante.fr/img/png/logo-for-whiteBg.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON, lecteurs mono-fente et bi-fentes","inLanguage":"fr-FR","name":"DevBox-Santé Lecture carte vitale","operatingSystem":"Linux, Windows, Docker","provider":{"@id":"https://www.devbox-sante.fr/#organization","@type":"Organization","brand":"DevBox Santé","contactPoint":{"@type":"ContactPoint","availableLanguage":"fr","contactType":"sales","email":"devbox-sante@devcoop.fr"},"logo":"https://www.devbox-sante.fr/img/svg/logo-for-whiteBg.svg","name":"DEVCOOP Consulting","sameAs":["https://bitbucket.org/devbox-sante","https://www.devcoop.fr"],"url":"https://www.devcoop.fr"},"url":"https://www.devbox-sante.fr/composants/sesam-vitale/"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.devbox-sante.fr/","name":"Accueil","position":1},{"@type":"ListItem","item":"https://www.devbox-sante.fr/composants/","name":"Composants","position":2},{"@type":"ListItem","item":"https://www.devbox-sante.fr/composants/sesam-vitale/","name":"Lecture carte vitale","position":3}]}</script>
+
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
@@ -48,7 +58,7 @@
     <link rel="manifest" href="/favicon/manifest.json">
 
     
-    <link rel="stylesheet" href="https://www.devbox-sante.fr/scss/main.min.e930eb2f2ed771fe0349bdbbae23548796b215787c4744beda0b95a10f64118f.css"/>
+    <link rel="stylesheet" href="https://www.devbox-sante.fr/scss/main.min.16464f351cae00ea6dddb90d57058df33fce9d2b2f689f950fd378f24d3f4297.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
 
 
@@ -82,6 +92,7 @@
             <a title="Outils" class="headerMenu-item has-dropdown links" data-content="tools">Outils<i
                     class="fa fa-chevron-circle-down"></i></a>
             
+            <a href="/segur/" title="Ségur vague 2" class="headerMenu-item">Ségur</a>
             <a href="/faq" title="FAQ" class="headerMenu-item">FAQ</a>
             <a href="https://doc.devbox-sante.fr" class="button primary hollow headerMenu-contact has-icon-left" target="_blank"><i
                     class="fa fa-book"></i>Documentation</a>
@@ -399,6 +410,7 @@
                 </ul>
             </div>
             
+            <a href="/segur/" title="" class="headerMenuMobile-nav-item">Ségur <i class="fa fa-chevron-right"></i></a>
             <a href="/faq" title="" class="headerMenuMobile-nav-item">FAQ <i class="fa fa-chevron-right"></i></a>
             <a href="https://doc.devbox-sante.fr" class="headerMenuMobile-nav-contact" target="_blank"><i
                     class="fa fa-book"></i>Documentation</a>
@@ -419,7 +431,7 @@
         <div class="cell small-24 large-12 text-left">
             <h1 class="txt-white title-big">Lecture carte vitale </h1>
             <h2 class="txt-white title-medium">DevBox-Santé Vitale</h2>
-            <p class="txt-white">La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON</p>
+            <p class="txt-white">La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON, lecteurs mono-fente et bi-fentes</p>
             <br>
             <a href="#sectionAboutTool"
                class="button white txt-sesam has-icon-right">
@@ -429,7 +441,7 @@
 
         <div class="cell hide-for-small-only large-12"></div>
 
-        <img src="/img/svg/illu-sesam.svg" alt="La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON" class="sectionToolsIntro-illu"
+        <img src="/img/svg/illu-sesam.svg" alt="La lecture d’une carte Vitale grâce à de simples requêtes REST/JSON, lecteurs mono-fente et bi-fentes" class="sectionToolsIntro-illu"
              data-parallax='{"y":"-8%"}'>
 
         <a class="scroll-indicator _sesam" href="#sectionAboutTool">
@@ -448,7 +460,7 @@
     <div class="section-inner-wrapper">
         <div class="grid-x align-middle grid-padding-x">
             <div class="cell small-24 medium-16 text-justify">
-                <h1 class="title-section _sesam">À propos de l'outil</h1>
+                <h2 class="title-section _sesam">À propos de l'outil</h2>
                 <p>Afin d&rsquo;accéder aux informations de la carte vitale, il est nécessaire d&rsquo;utiliser des librairies natives fournies par Sesam-Vitale.</p>
 <p>La DevBox-Santé-Vitale proposée par DEVCOOP permet de s&rsquo;interfacer avec ces librairies natives au travers d&rsquo;une API de plus haut niveau Java ou REST.</p>
 <p>Elle prend en charge la détection des lecteurs, la saisie de code pin si une carte professionnel est présente,
@@ -642,6 +654,9 @@ la gestion des insertions/retraits de carte lors d&rsquo;utilisation lecteur mon
                 
             </ul>
             <ul class="siteMap-list">
+                <li class="siteMap-list-item"><a href="/segur/">Ségur vague 2</a></li>
+                <li class="siteMap-list-item"><a href="/segur/homologation-cnda/">Homologation CNDA</a></li>
+                <li class="siteMap-list-item"><a href="/segur/pro-sante-connect/">Pro Santé Connect</a></li>
                 <li class="siteMap-list-item"><a href="/expertises">Expertises</a></li>
                 <li class="siteMap-list-item"><a href="/faq">FAQ</a></li>
                 <li class="siteMap-list-item"><a href="/contact">Contact</a></li>

@@ -16,17 +16,27 @@
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Mobilité ApCV - DevBox santé</title>
+    <title>ApCV : intégrer l&#39;application carte Vitale (NFC, QR code)</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Intégrer facilement le téléservice d&#39;authentification ApCV" />
-    <meta name="author" content="DEVCOOP Consulting" />
-    <meta content="website" property="og:type">
+    <meta name="description" content="Intégrer facilement le téléservice d&#39;authentification ApCV (application carte Vitale) par lecture NFC ou QR code, homologué CNDA">
+    <meta name="keywords" content="Ségur numérique en santé, Ségur vague 2, référencement Ségur, homologation CNDA, DMP compatible, INSi, MSSanté, Pro Santé Connect, PSC, e-CPS, carte CPS, carte Vitale, ApCV, ordonnance numérique, e-prescription, interopérabilité santé, CI-SIS, CDA, XDM, PFI, éditeur de logiciel de santé, LPS, LGC, DPI, DUI">
+    <meta name="author" content="DEVCOOP Consulting">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <link rel="canonical" href="https://www.devbox-sante.fr/composants/apcv/">
 
-    <meta content="Intégrer facilement le téléservice d&#39;authentification ApCV" property="og:description">
-    <meta content="https://www.devbox-sante.fr/img/svg/logo-for-whiteBg.svg" property="og:image">
-    <meta content="Mobilité ApCV - DevBox santé" property="og:site_name">
-    <meta content="fr-fr" property="og:locale">
-    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DevBox santé">
+    <meta property="og:title" content="ApCV : intégrer l&#39;application carte Vitale (NFC, QR code)">
+    <meta property="og:description" content="Intégrer facilement le téléservice d&#39;authentification ApCV (application carte Vitale) par lecture NFC ou QR code, homologué CNDA">
+    <meta property="og:url" content="https://www.devbox-sante.fr/composants/apcv/">
+    <meta property="og:image" content="https://www.devbox-sante.fr/img/png/logo-for-whiteBg.png">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="ApCV : intégrer l&#39;application carte Vitale (NFC, QR code)">
+    <meta name="twitter:description" content="Intégrer facilement le téléservice d&#39;authentification ApCV (application carte Vitale) par lecture NFC ou QR code, homologué CNDA">
+    <meta name="twitter:image" content="https://www.devbox-sante.fr/img/png/logo-for-whiteBg.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","applicationCategory":"DeveloperApplication","description":"Intégrer facilement le téléservice d'authentification ApCV (application carte Vitale) par lecture NFC ou QR code, homologué CNDA","inLanguage":"fr-FR","name":"DevBox-Santé Mobilité ApCV","operatingSystem":"Linux, Windows, Docker","provider":{"@id":"https://www.devbox-sante.fr/#organization","@type":"Organization","brand":"DevBox Santé","contactPoint":{"@type":"ContactPoint","availableLanguage":"fr","contactType":"sales","email":"devbox-sante@devcoop.fr"},"logo":"https://www.devbox-sante.fr/img/svg/logo-for-whiteBg.svg","name":"DEVCOOP Consulting","sameAs":["https://bitbucket.org/devbox-sante","https://www.devcoop.fr"],"url":"https://www.devcoop.fr"},"url":"https://www.devbox-sante.fr/composants/apcv/"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://www.devbox-sante.fr/","name":"Accueil","position":1},{"@type":"ListItem","item":"https://www.devbox-sante.fr/composants/","name":"Composants","position":2},{"@type":"ListItem","item":"https://www.devbox-sante.fr/composants/apcv/","name":"Mobilité ApCV","position":3}]}</script>
+
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="msapplication-TileImage" content="/favicon/ms-icon-144x144.png">
     <meta name="theme-color" content="#ffffff">
@@ -48,7 +58,7 @@
     <link rel="manifest" href="/favicon/manifest.json">
 
     
-    <link rel="stylesheet" href="https://www.devbox-sante.fr/scss/main.min.e930eb2f2ed771fe0349bdbbae23548796b215787c4744beda0b95a10f64118f.css"/>
+    <link rel="stylesheet" href="https://www.devbox-sante.fr/scss/main.min.16464f351cae00ea6dddb90d57058df33fce9d2b2f689f950fd378f24d3f4297.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css">
 
 
@@ -82,6 +92,7 @@
             <a title="Outils" class="headerMenu-item has-dropdown links" data-content="tools">Outils<i
                     class="fa fa-chevron-circle-down"></i></a>
             
+            <a href="/segur/" title="Ségur vague 2" class="headerMenu-item">Ségur</a>
             <a href="/faq" title="FAQ" class="headerMenu-item">FAQ</a>
             <a href="https://doc.devbox-sante.fr" class="button primary hollow headerMenu-contact has-icon-left" target="_blank"><i
                     class="fa fa-book"></i>Documentation</a>
@@ -399,6 +410,7 @@
                 </ul>
             </div>
             
+            <a href="/segur/" title="" class="headerMenuMobile-nav-item">Ségur <i class="fa fa-chevron-right"></i></a>
             <a href="/faq" title="" class="headerMenuMobile-nav-item">FAQ <i class="fa fa-chevron-right"></i></a>
             <a href="https://doc.devbox-sante.fr" class="headerMenuMobile-nav-contact" target="_blank"><i
                     class="fa fa-book"></i>Documentation</a>
@@ -419,7 +431,7 @@
         <div class="cell small-24 large-12 text-left">
             <h1 class="txt-white title-big">Mobilité ApCV </h1>
             <h2 class="txt-white title-medium">l&#39;application mobile de la carte vitale</h2>
-            <p class="txt-white">Intégrer facilement le téléservice d&#39;authentification ApCV</p>
+            <p class="txt-white">Intégrer facilement le téléservice d&#39;authentification ApCV (application carte Vitale) par lecture NFC ou QR code, homologué CNDA</p>
             <br>
             <a href="#sectionAboutTool"
                class="button white txt-apcv has-icon-right">
@@ -429,7 +441,7 @@
 
         <div class="cell hide-for-small-only large-12"></div>
 
-        <img src="/img/svg/illu-apcv.svg" alt="Intégrer facilement le téléservice d&#39;authentification ApCV" class="sectionToolsIntro-illu"
+        <img src="/img/svg/illu-apcv.svg" alt="Intégrer facilement le téléservice d&#39;authentification ApCV (application carte Vitale) par lecture NFC ou QR code, homologué CNDA" class="sectionToolsIntro-illu"
              data-parallax='{"y":"-8%"}'>
 
         <a class="scroll-indicator _apcv" href="#sectionAboutTool">
@@ -448,7 +460,7 @@
     <div class="section-inner-wrapper">
         <div class="grid-x align-middle grid-padding-x">
             <div class="cell small-24 medium-16 text-justify">
-                <h1 class="title-section _apcv">À propos de l'outil</h1>
+                <h2 class="title-section _apcv">À propos de l'outil</h2>
                 <p>L&rsquo;application carte vitale ApCV est une application mobile développée par le GIE SesamVitale. Elle permet au patient de présenter ses informations vitales via son téléphone mobile.</p>
 <p>Par la lecture NFC ou par la lecture du QRCode du mobils du patient, votre application identifie le patient au travers du téléservice d&rsquo;authentification ApCV. Votre application accède ainsi aux informations de la carte vitale permettant d&rsquo;identifier de manière dématérialiser votre patient au sein de votre application.</p>
 <p>L&rsquo;offre mobilité ApCV de la DevBox-santé comprend :</p>
@@ -631,6 +643,9 @@
                 
             </ul>
             <ul class="siteMap-list">
+                <li class="siteMap-list-item"><a href="/segur/">Ségur vague 2</a></li>
+                <li class="siteMap-list-item"><a href="/segur/homologation-cnda/">Homologation CNDA</a></li>
+                <li class="siteMap-list-item"><a href="/segur/pro-sante-connect/">Pro Santé Connect</a></li>
                 <li class="siteMap-list-item"><a href="/expertises">Expertises</a></li>
                 <li class="siteMap-list-item"><a href="/faq">FAQ</a></li>
                 <li class="siteMap-list-item"><a href="/contact">Contact</a></li>
