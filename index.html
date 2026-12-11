@@ -468,14 +468,21 @@
 <div id="sectionAnciennete" class="section">
     <div class="section-inner-wrapper">
         <div class="grid-x grid-padding-x text-center">
-            <div class="cell small-24 medium-8"><span class="title-big txt-primary">17 ans</span><br>d'existence de DEVCOOP</div>
-            <div class="cell small-24 medium-8"><span class="title-big txt-primary">19 ans</span><br>d'expérience sur le DMP</div>
-            <div class="cell small-24 medium-8"><span class="title-big txt-primary">6 ans</span><br>de DevBox Santé</div>
+            <div class="cell small-24 medium-8"><span class="title-big txt-primary"><span class="years-since" data-since="2009-10">17</span> ans</span><br>d'existence de DEVCOOP</div>
+            <div class="cell small-24 medium-8"><span class="title-big txt-primary"><span class="years-since" data-since="2007">19</span> ans</span><br>d'expérience sur le DMP</div>
+            <div class="cell small-24 medium-8"><span class="title-big txt-primary"><span class="years-since" data-since="2020-09">6</span> ans</span><br>de DevBox Santé</div>
         </div>
         <p class="text-center"><a href="/a-propos/" class="button primary hollow has-icon-left"><i class="fa fa-history"></i>Notre histoire et nos homologations</a></p>
     </div>
 </div>
 
+<script>
+    document.querySelectorAll('.years-since').forEach(function (el) {
+        var p = el.dataset.since.split("-"), now = new Date(), y = now.getFullYear() - parseInt(p[0], 10);
+        if (p[1] && now.getMonth() + 1 < parseInt(p[1], 10)) { y--; }
+        el.textContent = y;
+    });
+</script>
 
 
 <div id="sectionTools" class="section">
